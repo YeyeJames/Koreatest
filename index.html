@@ -1,689 +1,734 @@
-import React, { useState } from 'react';
-import { 
-  Plane, 
-  Car, 
-  MapPin, 
-  Utensils, 
-  Hotel, 
-  Camera, 
-  Sun, 
-  Coffee, 
-  Wind, 
-  Mountain, 
-  ChevronDown, 
-  ChevronUp, 
-  Youtube, 
-  ExternalLink 
-} from 'lucide-react';
-
-export default function App() {
-  const [expandedDay, setExpandedDay] = useState(1);
-  const [expandedItem, setExpandedItem] = useState(null);
-
-  const toggleDay = (day) => {
-    setExpandedDay(expandedDay === day ? null : day);
-  };
-
-  const toggleItem = (id) => {
-    setExpandedItem(expandedItem === id ? null : id);
-  };
-
-  const travelData = {
-    overview: {
-      title: "江原道清涼避暑五日遊",
-      subtitle: "James 家庭專屬行程 (James, 家沁, Allen, Pierce)",
-      vibe: "森林、牧場、海洋、高山纜車",
-      temp: "18°C ~ 25°C",
-      flight: {
-        airline: "長榮航空 (EVA Air)",
-        code: "BR170 / BR159",
-        to: "07:05 TPE 🛫 10:30 ICN",
-        from: "19:45 ICN 🛫 21:40 TPE"
-      }
-    },
-    days: [
-      {
-        day: 1,
-        date: "第一天",
-        theme: "韓牛能量補給與高原小鎮",
-        transport: "仁川機場取車 → 橫城 (2.5h) → 平昌 (40m)",
-        activities: [
-          {
-            id: "d1-a1",
-            type: "flight",
-            name: "搭乘長榮 BR170 抵達仁川",
-            time: "10:30",
-            desc: "抵達仁川機場第二航廈，預計 1 小時出關、領行李。",
-            query: "인천국제공항 제2여객터미널",
-            googleQuery: "仁川國際機場第二航廈",
-            videos: [
-              { title: "仁川機場第二航廈入境全攻略", url: "https://www.youtube.com/watch?v=x3b7ktizPe0" },
-              { title: "開箱仁川機場 T2 設施與商店", url: "https://www.youtube.com/watch?v=B5sr6kyPP3I" },
-              { title: "長榮航空 BR170 飛行紀錄", url: "https://www.youtube.com/results?search_query=EVA+Air+BR170+review" },
-              { title: "仁川機場入境與接機大廳實況", url: "https://www.youtube.com/results?search_query=Incheon+Airport+Terminal+2+arrival" }
-            ]
-          },
-          {
-            id: "d1-a2",
-            type: "attraction",
-            name: "機場取車 (Lotte/SK Rent-a-car)",
-            time: "11:30",
-            desc: "前往租車櫃檯取車，設定導航前往橫城。",
-            query: "인천공항 렌터카",
-            googleQuery: "Incheon Airport Car Rental",
-            videos: [
-              { title: "韓國租車自駕完整教學 (取車/還車)", url: "https://www.youtube.com/results?search_query=korea+rent+a+car+guide" },
-              { title: "韓國開車注意事項與導航設定", url: "https://www.youtube.com/results?search_query=driving+in+korea+guide" },
-              { title: "Lotte Rent-a-car 取車流程", url: "https://www.youtube.com/results?search_query=lotte+rent+a+car+incheon" },
-              { title: "韓國高速公路收費站 Hi-Pass 使用", url: "https://www.youtube.com/results?search_query=korea+highway+hipass+guide" }
-            ]
-          },
-          {
-            id: "d1-a3",
-            type: "meal",
-            name: "午餐：韓國高速公路休息站",
-            time: "13:00",
-            desc: "途經京畿道/江原道交界休息站，體驗熱狗、烏龍麵與馬鈴薯球。",
-            query: "경기광주휴게소(원주방향)",
-            googleQuery: "Gwangju Service Area (Wonju direction)",
-            videos: [
-              { title: "韓國休息站必吃美食 Top 5", url: "https://www.youtube.com/watch?v=scenic-views-rest-stops" },
-              { title: "韓國最美休息站開箱", url: "https://www.youtube.com/results?search_query=korea+highway+rest+area+food" },
-              { title: "李英子推薦！休息站美食清單", url: "https://www.youtube.com/results?search_query=Lee+Young-ja+rest+area+food" },
-              { title: "韓國休息站馬鈴薯與熱狗吃播", url: "https://www.youtube.com/results?search_query=korean+rest+stop+street+food" }
-            ]
-          },
-          {
-            id: "d1-a4",
-            type: "meal",
-            name: "晚餐：橫城韓牛百貨店 (自選燒肉)",
-            time: "17:30",
-            desc: "橫城是韓國韓牛首選產地，自選部位後由炭火現烤。",
-            query: "횡성한우백화점",
-            googleQuery: "Hoengseong Hanwoo Department Store",
-            videos: [
-              { title: "橫城韓牛炭火燒肉吃播", url: "https://www.youtube.com/watch?v=VIhhiSAaHNE" },
-              { title: "為什麼橫城韓牛這麼有名？", url: "https://www.youtube.com/results?search_query=hoengseong+hanwoo+beef" },
-              { title: "韓牛部位介紹與挑選指南", url: "https://www.youtube.com/results?search_query=hanwoo+beef+cuts+guide" },
-              { title: "橫城韓牛慶典現場", url: "https://www.youtube.com/results?search_query=Hoengseong+Hanwoo+Festival" }
-            ]
-          }
-        ],
-        hotel: {
-          id: "d1-h1",
-          name: "平昌 Alpensia 度假村 (Alpensia Resort)",
-          desc: "海拔 700 公尺，冬奧等級飯店，夏季非常涼爽。",
-          query: "알펜시아리조트",
-          googleQuery: "Alpensia Resort Pyeongchang",
-          videos: [
-            { title: "平昌 Alpensia 度假村開箱", url: "https://www.youtube.com/results?search_query=alpensia+resort+pyeongchang+vlog" },
-            { title: "韓國滑雪度假村夏季景色", url: "https://www.youtube.com/results?search_query=pyeongchang+summer+travel" },
-            { title: "Alpensia Intercontinental 早餐 Buffet", url: "https://www.youtube.com/results?search_query=alpensia+resort+breakfast" },
-            { title: "度假村周邊設施與散步路", url: "https://www.youtube.com/results?search_query=alpensia+resort+walking+trail" }
-          ]
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江原道清涼避暑五日遊</title>
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 設定 Import Map 以便使用 React 和 Lucide 圖示 -->
+    <script type="importmap">
+    {
+        "imports": {
+            "react": "https://esm.sh/react@18.2.0",
+            "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+            "lucide-react": "https://esm.sh/lucide-react@0.263.1"
         }
-      },
-      {
-        day: 2,
-        date: "第二天",
-        theme: "韓國阿爾卑斯：大關嶺牧場",
-        themeColor: "text-emerald-600",
-        transport: "度假村 → 牧場 (40m) → 月精寺 (50m) → 度假村 (20m)",
-        activities: [
-          {
-            id: "d2-a1",
-            type: "attraction",
-            name: "大關嶺三養牧場 (Samyang Roundhill)",
-            time: "09:30",
-            desc: "亞洲最大綠色草原，搭乘接駁車攻頂看風車，可餵羊、看牧羊犬表演。",
-            query: "삼양라운드힐",
-            googleQuery: "Samyang Roundhill",
-            videos: [
-              { title: "大關嶺三養牧場夏季 VLOG", url: "https://www.youtube.com/watch?v=36jpFVf7qr0" },
-              { title: "孩子們最愛的餵羊體驗", url: "https://www.youtube.com/results?search_query=samyang+ranch+sheep+feeding" },
-              { title: "機智醫生生活拍攝地：大關嶺", url: "https://www.youtube.com/results?search_query=hospital+playlist+filming+location+gangwon" },
-              { title: "三養牧場必吃：有機牛奶冰淇淋", url: "https://www.youtube.com/results?search_query=samyang+ranch+ice+cream" }
-            ]
-          },
-          {
-            id: "d2-a2",
-            type: "meal",
-            name: "午餐：黃太魚湯 (Hwangtae-guk)",
-            desc: "平昌名產，清甜不辣，適合小朋友口味。",
-            query: "평창 황태회관",
-            googleQuery: "Hwangtae Hoegwan",
-            videos: [
-              { title: "平昌必吃美食：黃太魚湯", url: "https://www.youtube.com/results?search_query=hwangtae+soup+korea" },
-              { title: "韓國傳統醒酒湯介紹", url: "https://www.youtube.com/results?search_query=korean+dried+pollack+soup" },
-              { title: "黃太會館 (Hwangtae Hoegwan) 食記", url: "https://www.youtube.com/results?search_query=hwangtae+hoegwan+review" },
-              { title: "平昌美食：烤黃太魚", url: "https://www.youtube.com/results?search_query=grilled+hwangtae" }
-            ]
-          },
-          {
-            id: "d2-a3",
-            type: "attraction",
-            name: "月精寺杉木林道",
-            time: "14:30",
-            desc: "千年古剎外的杉木林道，夏季溫度極佳，路面平坦好走。",
-            query: "월정사 전나무숲길",
-            googleQuery: "Woljeongsa Fir Forest",
-            videos: [
-              { title: "月精寺千年杉木林步道散策", url: "https://www.youtube.com/results?search_query=woljeongsa+fir+forest+trail" },
-              { title: "鬼怪拍攝地：月精寺雪景與夏景", url: "https://www.youtube.com/results?search_query=woljeongsa+temple+vlog" },
-              { title: "五臺山國立公園溪谷", url: "https://www.youtube.com/results?search_query=odaesan+national+park+valley" },
-              { title: "韓國寺廟寄宿 Temple Stay 體驗", url: "https://www.youtube.com/results?search_query=korea+temple+stay+woljeongsa" }
-            ]
-          },
-          {
-            id: "d2-a4",
-            type: "meal",
-            name: "晚餐：平昌山菜定食 (Sanchae-jeongsik)",
-            desc: "體驗江原道在地採集的健康山菜與豐富小菜。",
-            query: "오대산 산채비빔밥",
-            googleQuery: "Odaesan Sanchae Bibimbap",
-            videos: [
-              { title: "超豐盛！20道小菜的山菜定食", url: "https://www.youtube.com/results?search_query=sanchae+bibimbap+mukbang" },
-              { title: "韓國健康飲食文化", url: "https://www.youtube.com/results?search_query=korean+mountain+vegetable+feast" },
-              { title: "五臺山山菜拌飯一條街", url: "https://www.youtube.com/results?search_query=odaesan+sanchae+village" },
-              { title: "江原道鄉土料理介紹", url: "https://www.youtube.com/results?search_query=gangwondo+local+food" }
-            ]
-          }
-        ],
-        hotel: {
-          id: "d2-h1",
-          name: "平昌 Alpensia 度假村 (續住)",
-          desc: "連住兩晚省去收行李時間，飯店區內有完善步道。",
-          query: "알펜시아리조트",
-          googleQuery: "Alpensia Resort Pyeongchang",
-          videos: [
-            { title: "Alpensia 度假村滑車體驗 (Luge)", url: "https://www.youtube.com/results?search_query=alpensia+resort+luge" },
-            { title: "Ocean 700 水上樂園設施介紹", url: "https://www.youtube.com/results?search_query=alpensia+ocean+700" },
-            { title: "Alpensia 阿爾卑斯雲霄飛車", url: "https://www.youtube.com/results?search_query=alpensia+alpine+coaster" },
-            { title: "平昌夜景與觀星", url: "https://www.youtube.com/results?search_query=pyeongchang+night+view" }
-          ]
-        }
-      },
-      {
-        day: 3,
-        date: "第三天",
-        theme: "江陵：絕美數位藝術與海濱咖啡",
-        themeColor: "text-blue-600",
-        transport: "平昌 → 江陵 (50m) → 市區短程移動 (各點約 10-15m)",
-        activities: [
-          {
-            id: "d3-a1",
-            type: "attraction",
-            name: "ARTE MUSEUM 江陵",
-            time: "10:30",
-            desc: "韓國規模最大的沉浸式媒體藝術館，視覺震撼且冷氣舒適。",
-            query: "아르떼뮤지엄 강릉",
-            googleQuery: "Arte Museum Gangneung",
-            videos: [
-              { title: "ARTE MUSEUM 江陵館震撼導覽", url: "https://www.youtube.com/results?search_query=arte+museum+gangneung+tour" },
-              { title: "網美必拍！光影藝術展", url: "https://www.youtube.com/results?search_query=arte+museum+korea+vlog" },
-              { title: "江陵 ARTE MUSEUM 拍照攻略", url: "https://www.youtube.com/results?search_query=arte+museum+photo+spots" },
-              { title: "沈浸式海浪與花園展區", url: "https://www.youtube.com/results?search_query=arte+museum+wave+garden" }
-            ]
-          },
-          {
-            id: "d3-a2",
-            type: "meal",
-            name: "午餐：江陵草堂嫩豆腐 (Chodang Tofu)",
-            desc: "用海水製成的特色嫩豆腐，清淡鮮甜。",
-            query: "강릉 초당순두부마을",
-            googleQuery: "Gangneung Chodang Tofu Village",
-            videos: [
-              { title: "江陵草堂嫩豆腐村美食巡禮", url: "https://www.youtube.com/results?search_query=gangneung+soft+tofu+village" },
-              { title: "超人氣嫩豆腐冰淇淋", url: "https://www.youtube.com/results?search_query=tofu+gelato+gangneung" },
-              { title: "江陵必吃：海鮮嫩豆腐鍋", url: "https://www.youtube.com/results?search_query=spicy+soft+tofu+stew+gangneung" },
-              { title: "草堂嫩豆腐製作過程", url: "https://www.youtube.com/results?search_query=making+chodang+tofu" }
-            ]
-          },
-          {
-            id: "d3-a3",
-            type: "attraction",
-            name: "安木海邊咖啡街",
-            time: "15:00",
-            desc: "一整排海景咖啡廳，Allen 和 Pierce 可以踏浪戲水。",
-            query: "강릉카페거리",
-            googleQuery: "Gangneung Coffee Street",
-            videos: [
-              { title: "江陵安木海邊咖啡街 VLOG", url: "https://www.youtube.com/watch?v=qI-N7KjFXiM" },
-              { title: "韓國最美海景咖啡廳推薦", url: "https://www.youtube.com/watch?v=VwCuvVe22-s" },
-              { title: "江陵海邊散步與拍照", url: "https://www.youtube.com/results?search_query=gangneung+beach+walk" },
-              { title: "安木海邊咖啡廳甜點特輯", url: "https://www.youtube.com/results?search_query=anmok+beach+cafe+dessert" }
-            ]
-          },
-          {
-            id: "d3-a4",
-            type: "meal",
-            name: "晚餐：江陵中央市場 / 烤魚定食",
-            desc: "品嚐在地炸雞丁 (Man-seok) 與新鮮烤魚。",
-            query: "강릉중앙시장",
-            googleQuery: "Gangneung Central Market",
-            videos: [
-              { title: "江陵中央市場必吃美食 Top 10", url: "https://www.youtube.com/results?search_query=gangneung+central+market+food" },
-              { title: "排隊名店：江陵炸雞丁", url: "https://www.youtube.com/results?search_query=manseok+dakgangjeong+review" },
-              { title: "江陵市場糖餅與冰淇淋", url: "https://www.youtube.com/results?search_query=gangneung+market+hotteok" },
-              { title: "江陵烤魚胡同美食", url: "https://www.youtube.com/results?search_query=gangneung+grilled+fish+alley" }
-            ]
-          }
-        ],
-        hotel: {
-          id: "d3-h1",
-          name: "江陵 Skybay Hotel Gyeongpo",
-          desc: "外型神似新加坡金沙飯店，無邊際泳池可俯瞰東海。",
-          query: "스카이베이호텔경포",
-          googleQuery: "Skybay Hotel Gyeongpo",
-          videos: [
-            { title: "江陵 Skybay 飯店無邊際泳池", url: "https://www.youtube.com/results?search_query=skybay+hotel+gangneung+infinity+pool" },
-            { title: "鏡浦湖與海景房開箱", url: "https://www.youtube.com/results?search_query=skybay+hotel+room+tour" },
-            { title: "Skybay Hotel 自助早餐評價", url: "https://www.youtube.com/results?search_query=skybay+hotel+breakfast" },
-            { title: "鏡浦臺海邊日出美景", url: "https://www.youtube.com/results?search_query=gyeongpo+beach+sunrise" }
-          ]
-        }
-      },
-      {
-        day: 4,
-        date: "第四天",
-        theme: "雪嶽山壯麗景觀與海鮮盛宴",
-        themeColor: "text-cyan-600",
-        transport: "江陵 → 雪嶽山 (1h) → 束草市區 (30m)",
-        activities: [
-          {
-            id: "d4-a1",
-            type: "attraction",
-            name: "雪嶽山國家公園 (權金城纜車)",
-            time: "09:00",
-            desc: "搭乘纜車直達山頂，輕鬆觀賞奇岩怪石，免去登山體力消耗。",
-            query: "설악케이블카",
-            googleQuery: "Seoraksan Cable Car",
-            videos: [
-              { title: "雪嶽山纜車與權金城絕景", url: "https://www.youtube.com/watch?v=XyYRhOY9E2I" },
-              { title: "韓國最美國家公園：雪嶽山", url: "https://www.youtube.com/watch?v=9Mvc2NDI3is" },
-              { title: "雪嶽山新興寺大佛", url: "https://www.youtube.com/results?search_query=sinheungsa+temple+seoraksan" },
-              { title: "雪嶽山秋季楓紅與夏季綠意", url: "https://www.youtube.com/results?search_query=seoraksan+national+park+seasons" }
-            ]
-          },
-          {
-            id: "d4-a2",
-            type: "meal",
-            name: "午餐：束草特色冷麵 / 蕎麥麵",
-            desc: "清涼消暑的冷麵，是夏天在雪嶽山下的首選。",
-            query: "속초 함흥냉면",
-            googleQuery: "Sokcho Hamheung Naengmyeon",
-            videos: [
-              { title: "束草鹹興冷麵美食介紹", url: "https://www.youtube.com/results?search_query=sokcho+cold+noodles" },
-              { title: "明太魚冷麵吃播", url: "https://www.youtube.com/results?search_query=korean+cold+noodles+mukbang" },
-              { title: "束草阿爸村與人力渡船", url: "https://www.youtube.com/results?search_query=abai+village+sokcho" },
-              { title: "束草名物：魷魚米腸", url: "https://www.youtube.com/results?search_query=ojingeo+sundae+sokcho" }
-            ]
-          },
-          {
-            id: "d4-a3",
-            type: "attraction",
-            name: "束草觀光水產市場",
-            time: "15:30",
-            desc: "著名的紅雪蟹產區，可以挑選海鮮直接加工。",
-            query: "속초관광수산시장",
-            googleQuery: "Sokcho Tourist Fishery Market",
-            videos: [
-              { title: "束草水產市場一日遊", url: "https://www.youtube.com/watch?v=yv8eaL3TSy8" },
-              { title: "束草市場必買：紅雪蟹與炸蝦", url: "https://www.youtube.com/results?search_query=sokcho+market+street+food" },
-              { title: "束草市場人氣王：米酒麵包", url: "https://www.youtube.com/results?search_query=sokcho+market+bread" },
-              { title: "現切生魚片體驗", url: "https://www.youtube.com/results?search_query=sokcho+market+sashimi" }
-            ]
-          },
-          {
-            id: "d4-a4",
-            type: "meal",
-            name: "晚餐：束草大螃蟹料理",
-            desc: "品嚐束草最具代表性的海鮮料理，慶祝旅程最後一晚。",
-            query: "속초 대게 맛집",
-            googleQuery: "Sokcho Red Snow Crab",
-            videos: [
-              { title: "束草滿滿蟹膏的大螃蟹饗宴", url: "https://www.youtube.com/results?search_query=sokcho+crab+restaurant" },
-              { title: "韓國吃螃蟹初體驗", url: "https://www.youtube.com/results?search_query=korean+king+crab+mukbang" },
-              { title: "束草海景餐廳推薦", url: "https://www.youtube.com/results?search_query=sokcho+ocean+view+restaurant" },
-              { title: "螃蟹炒飯與拉麵結尾", url: "https://www.youtube.com/results?search_query=crab+fried+rice+mukbang" }
-            ]
-          }
-        ],
-        hotel: {
-          id: "d4-h1",
-          name: "束草樂天度假村 (Lotte Resort Sokcho)",
-          desc: "五星級家庭式度假村，房間大且附設完善水上樂園。",
-          query: "롯데리조트속초",
-          googleQuery: "Lotte Resort Sokcho",
-          videos: [
-            { title: "束草樂天度假村開箱", url: "https://www.youtube.com/results?search_query=lotte+resort+sokcho+review" },
-            { title: "樂天水上樂園玩樂攻略", url: "https://www.youtube.com/results?search_query=lotte+resort+sokcho+water+park" },
-            { title: "束草樂天度假村海景房 Tour", url: "https://www.youtube.com/results?search_query=lotte+resort+sokcho+room+tour" },
-            { title: "度假村專屬海邊散步路", url: "https://www.youtube.com/results?search_query=sokcho+lotte+resort+trail" }
-          ]
-        }
-      },
-      {
-        day: 5,
-        date: "第五天",
-        theme: "藝術森林與賦歸",
-        themeColor: "text-indigo-600",
-        transport: "束草 → 原州 (2h) → 仁川機場 (2.5h)",
-        activities: [
-          {
-            id: "d5-a1",
-            type: "attraction",
-            name: "原州 Museum SAN",
-            time: "10:30",
-            desc: "安藤忠雄設計，結合建築、藝術與自然，環境幽靜涼爽。",
-            query: "뮤지엄산",
-            googleQuery: "Museum SAN",
-            videos: [
-              { title: "RM 也愛的 Museum SAN 參觀 VLOG", url: "https://www.youtube.com/watch?v=XjpC8GxXBw0" },
-              { title: "安藤忠雄建築美學之旅", url: "https://www.youtube.com/watch?v=FTXoIHYtZc8" },
-              { title: "Museum SAN 水之庭園與冥想館", url: "https://www.youtube.com/results?search_query=museum+san+water+garden" },
-              { title: "詹姆斯·特瑞爾 (James Turrell) 光影館", url: "https://www.youtube.com/results?search_query=museum+san+james+turrell" }
-            ]
-          },
-          {
-            id: "d5-a2",
-            type: "meal",
-            name: "午餐：原州在地特色韓式定食",
-            desc: "最後一頓韓式風味，為旅程畫下句點。",
-            query: "원주 한정식",
-            googleQuery: "Wonju Hanjeongsik",
-            videos: [
-              { title: "原州韓式定食介紹", url: "https://www.youtube.com/results?search_query=wonju+korean+table+d'hote" },
-              { title: "原州美食：桑葉飯定食", url: "https://www.youtube.com/results?search_query=wonju+mulberry+leaf+rice" },
-              { title: "江原道傳統家常菜", url: "https://www.youtube.com/results?search_query=gangwon+traditional+food" },
-              { title: "原州中央市場小吃", url: "https://www.youtube.com/results?search_query=wonju+central+market+food" }
-            ]
-          },
-          {
-            id: "d5-a3",
-            type: "attraction",
-            name: "返回仁川機場還車",
-            time: "17:00",
-            desc: "預留 2.5 小時辦理還車、退稅與登機手續。",
-            query: "인천국제공항",
-            googleQuery: "Incheon International Airport",
-            videos: [
-              { title: "仁川機場退稅全攻略", url: "https://www.youtube.com/results?search_query=incheon+airport+tax+refund+guide" },
-              { title: "韓國租車還車注意事項", url: "https://www.youtube.com/results?search_query=return+rental+car+korea" },
-              { title: "仁川機場自助報到與行李託運", url: "https://www.youtube.com/results?search_query=incheon+airport+self+check+in" },
-              { title: "仁川機場 T2 兒童遊戲區", url: "https://www.youtube.com/results?search_query=incheon+airport+kids+zone" }
-            ]
-          },
-          {
-            id: "d5-a4",
-            type: "flight",
-            name: "搭乘長榮 BR159 返台",
-            time: "19:45",
-            desc: "帶著滿滿的回憶起飛，預計 21:40 抵達台北。",
-            query: "인천국제공항 제2여객터미널",
-            googleQuery: "Incheon International Airport Terminal 2",
-            videos: [
-              { title: "仁川機場 T2 免稅店購物指南", url: "https://www.youtube.com/results?search_query=incheon+airport+duty+free+shopping" },
-              { title: "長榮航空飛機餐評價", url: "https://www.youtube.com/results?search_query=eva+air+economy+meal+review" },
-              { title: "仁川機場最後衝刺伴手禮", url: "https://www.youtube.com/results?search_query=incheon+airport+souvenirs" },
-              { title: "台北到首爾飛行 VLOG", url: "https://www.youtube.com/results?search_query=taipei+to+seoul+vlog" }
-            ]
-          }
-        ],
-        hotel: null
-      }
-    ]
-  };
-
-  const getTypeIcon = (type) => {
-    switch (type) {
-      case 'flight': return <Plane size={20} className="text-blue-500" />;
-      case 'meal': return <Utensils size={20} className="text-orange-500" />;
-      case 'attraction': return <Camera size={20} className="text-green-500" />;
-      default: return <MapPin size={20} className="text-gray-500" />;
     }
-  };
+    </script>
 
-  const getThemeIcon = (date) => {
-    if (date.includes("第一天")) return <Sun size={24} className="text-orange-400" />;
-    if (date.includes("第二天")) return <Mountain size={24} className="text-emerald-500" />;
-    if (date.includes("第三天")) return <Wind size={24} className="text-blue-400" />;
-    if (date.includes("第四天")) return <Utensils size={24} className="text-cyan-500" />;
-    return <Coffee size={24} className="text-indigo-400" />;
-  };
+    <!-- 引入 Babel 來解析 JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-  return (
-    <div className="max-w-2xl mx-auto bg-slate-50 min-h-screen pb-12 font-sans text-slate-800">
-      {/* Header */}
-      <header className="bg-white p-6 shadow-sm sticky top-0 z-10">
-        <div className="flex items-start justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900">{travelData.overview.title}</h1>
-            <p className="text-sm text-slate-500 mt-1">{travelData.overview.subtitle}</p>
-          </div>
-        </div>
-        
-        <div className="flex gap-2 mt-4 overflow-x-auto pb-2 no-scrollbar">
-          <span className="px-3 py-1 bg-blue-50 text-blue-700 text-xs rounded-full font-medium whitespace-nowrap">
-            {travelData.overview.vibe}
-          </span>
-          <span className="px-3 py-1 bg-orange-50 text-orange-700 text-xs rounded-full font-medium whitespace-nowrap">
-            {travelData.overview.temp}
-          </span>
-          <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium whitespace-nowrap">
-            {travelData.overview.flight.code}
-          </span>
-        </div>
-      </header>
+    <style>
+        /* 隱藏捲軸但保持功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div id="root"></div>
 
-      {/* Itinerary List */}
-      <div className="p-4 space-y-4">
-        {travelData.days.map((day) => (
-          <div key={day.day} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-            
-            {/* Day Header */}
-            <div 
-              onClick={() => toggleDay(day.day)}
-              className="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors"
-            >
-              <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center bg-slate-100 ${day.themeColor ? day.themeColor.replace('text-', 'bg-').replace('600', '100') : 'bg-slate-100'}`}>
-                  {getThemeIcon(day.date)}
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-slate-800">{day.date}</h2>
-                  <p className={`text-sm font-medium ${day.themeColor || 'text-slate-600'}`}>
-                    {day.theme}
-                  </p>
-                </div>
-              </div>
-              {expandedDay === day.day ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
-            </div>
+    <script type="text/babel" data-type="module">
+        import React, { useState } from 'react';
+        import { createRoot } from 'react-dom/client';
+        import { 
+            Plane, 
+            Car, 
+            MapPin, 
+            Utensils, 
+            Hotel, 
+            Camera, 
+            Sun, 
+            Coffee, 
+            Wind, 
+            Mountain, 
+            ChevronDown, 
+            ChevronUp, 
+            Youtube, 
+            ExternalLink 
+        } from 'lucide-react';
 
-            {/* Day Details */}
-            {expandedDay === day.day && (
-              <div className="px-4 pb-6 pt-2">
-                
-                {/* Transport Info */}
-                <div className="flex items-center gap-2 text-xs text-slate-500 mb-6 bg-slate-50 p-2 rounded-lg">
-                  <Car size={14} />
-                  <span>{day.transport}</span>
-                </div>
+        function App() {
+            const [expandedDay, setExpandedDay] = useState(1);
+            const [expandedItem, setExpandedItem] = useState(null);
 
-                {/* Timeline */}
-                <div className="space-y-6 relative pl-4 border-l-2 border-slate-100 ml-2">
-                  {day.activities.map((activity) => (
-                    <div key={activity.id} className="relative pl-6">
-                      {/* Timeline Dot */}
-                      <div className="absolute -left-[29px] top-1 w-4 h-4 rounded-full border-2 border-white bg-slate-200 z-10"></div>
-                      
-                      <div className="cursor-pointer group" onClick={() => toggleItem(activity.id)}>
-                        <div className="flex items-start justify-between mb-1">
-                          <div className="flex items-center gap-2">
-                            {getTypeIcon(activity.type)}
-                            <h3 className="font-bold text-slate-800 text-base group-hover:text-blue-600 transition-colors">
-                              {activity.name}
-                            </h3>
-                          </div>
-                          {activity.time && (
-                            <span className="text-xs font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
-                              {activity.time}
-                            </span>
-                          )}
+            const toggleDay = (day) => {
+                setExpandedDay(expandedDay === day ? null : day);
+            };
+
+            const toggleItem = (id) => {
+                setExpandedItem(expandedItem === id ? null : id);
+            };
+
+            const travelData = {
+                overview: {
+                title: "江原道清涼避暑五日遊",
+                subtitle: "James 家庭專屬行程 (James, 家沁, Allen, Pierce)",
+                vibe: "森林、牧場、海洋、高山纜車",
+                temp: "18°C ~ 25°C",
+                flight: {
+                    airline: "長榮航空 (EVA Air)",
+                    code: "BR170 / BR159",
+                    to: "07:05 TPE 🛫 10:30 ICN",
+                    from: "19:45 ICN 🛫 21:40 TPE"
+                }
+                },
+                days: [
+                {
+                    day: 1,
+                    date: "第一天",
+                    theme: "韓牛能量補給與高原小鎮",
+                    transport: "仁川機場取車 → 橫城 (2.5h) → 平昌 (40m)",
+                    activities: [
+                    {
+                        id: "d1-a1",
+                        type: "flight",
+                        name: "搭乘長榮 BR170 抵達仁川",
+                        time: "10:30",
+                        desc: "抵達仁川機場第二航廈，預計 1 小時出關、領行李。",
+                        query: "인천국제공항 제2여객터미널",
+                        googleQuery: "仁川國際機場第二航廈",
+                        videos: [
+                        { title: "仁川機場第二航廈入境全攻略", url: "https://www.youtube.com/watch?v=x3b7ktizPe0" },
+                        { title: "開箱仁川機場 T2 設施與商店", url: "https://www.youtube.com/watch?v=B5sr6kyPP3I" },
+                        { title: "長榮航空 BR170 飛行紀錄", url: "https://www.youtube.com/results?search_query=EVA+Air+BR170+review" },
+                        { title: "仁川機場入境與接機大廳實況", url: "https://www.youtube.com/results?search_query=Incheon+Airport+Terminal+2+arrival" }
+                        ]
+                    },
+                    {
+                        id: "d1-a2",
+                        type: "attraction",
+                        name: "機場取車 (Lotte/SK Rent-a-car)",
+                        time: "11:30",
+                        desc: "前往租車櫃檯取車，設定導航前往橫城。",
+                        query: "인천공항 렌터카",
+                        googleQuery: "Incheon Airport Car Rental",
+                        videos: [
+                        { title: "韓國租車自駕完整教學 (取車/還車)", url: "https://www.youtube.com/results?search_query=korea+rent+a+car+guide" },
+                        { title: "韓國開車注意事項與導航設定", url: "https://www.youtube.com/results?search_query=driving+in+korea+guide" },
+                        { title: "Lotte Rent-a-car 取車流程", url: "https://www.youtube.com/results?search_query=lotte+rent+a+car+incheon" },
+                        { title: "韓國高速公路收費站 Hi-Pass 使用", url: "https://www.youtube.com/results?search_query=korea+highway+hipass+guide" }
+                        ]
+                    },
+                    {
+                        id: "d1-a3",
+                        type: "meal",
+                        name: "午餐：韓國高速公路休息站",
+                        time: "13:00",
+                        desc: "途經京畿道/江原道交界休息站，體驗熱狗、烏龍麵與馬鈴薯球。",
+                        query: "경기광주휴게소(원주방향)",
+                        googleQuery: "Gwangju Service Area (Wonju direction)",
+                        videos: [
+                        { title: "韓國休息站必吃美食 Top 5", url: "https://www.youtube.com/watch?v=scenic-views-rest-stops" },
+                        { title: "韓國最美休息站開箱", url: "https://www.youtube.com/results?search_query=korea+highway+rest+area+food" },
+                        { title: "李英子推薦！休息站美食清單", url: "https://www.youtube.com/results?search_query=Lee+Young-ja+rest+area+food" },
+                        { title: "韓國休息站馬鈴薯與熱狗吃播", url: "https://www.youtube.com/results?search_query=korean+rest+stop+street+food" }
+                        ]
+                    },
+                    {
+                        id: "d1-a4",
+                        type: "meal",
+                        name: "晚餐：橫城韓牛百貨店 (自選燒肉)",
+                        time: "17:30",
+                        desc: "橫城是韓國韓牛首選產地，自選部位後由炭火現烤。",
+                        query: "횡성한우백화점",
+                        googleQuery: "Hoengseong Hanwoo Department Store",
+                        videos: [
+                        { title: "橫城韓牛炭火燒肉吃播", url: "https://www.youtube.com/watch?v=VIhhiSAaHNE" },
+                        { title: "為什麼橫城韓牛這麼有名？", url: "https://www.youtube.com/results?search_query=hoengseong+hanwoo+beef" },
+                        { title: "韓牛部位介紹與挑選指南", url: "https://www.youtube.com/results?search_query=hanwoo+beef+cuts+guide" },
+                        { title: "橫城韓牛慶典現場", url: "https://www.youtube.com/results?search_query=Hoengseong+Hanwoo+Festival" }
+                        ]
+                    }
+                    ],
+                    hotel: {
+                    id: "d1-h1",
+                    name: "平昌 Alpensia 度假村 (Alpensia Resort)",
+                    desc: "海拔 700 公尺，冬奧等級飯店，夏季非常涼爽。",
+                    query: "알펜시아리조트",
+                    googleQuery: "Alpensia Resort Pyeongchang",
+                    videos: [
+                        { title: "平昌 Alpensia 度假村開箱", url: "https://www.youtube.com/results?search_query=alpensia+resort+pyeongchang+vlog" },
+                        { title: "韓國滑雪度假村夏季景色", url: "https://www.youtube.com/results?search_query=pyeongchang+summer+travel" },
+                        { title: "Alpensia Intercontinental 早餐 Buffet", url: "https://www.youtube.com/results?search_query=alpensia+resort+breakfast" },
+                        { title: "度假村周邊設施與散步路", url: "https://www.youtube.com/results?search_query=alpensia+resort+walking+trail" }
+                    ]
+                    }
+                },
+                {
+                    day: 2,
+                    date: "第二天",
+                    theme: "韓國阿爾卑斯：大關嶺牧場",
+                    themeColor: "text-emerald-600",
+                    transport: "度假村 → 牧場 (40m) → 月精寺 (50m) → 度假村 (20m)",
+                    activities: [
+                    {
+                        id: "d2-a1",
+                        type: "attraction",
+                        name: "大關嶺三養牧場 (Samyang Roundhill)",
+                        time: "09:30",
+                        desc: "亞洲最大綠色草原，搭乘接駁車攻頂看風車，可餵羊、看牧羊犬表演。",
+                        query: "삼양라운드힐",
+                        googleQuery: "Samyang Roundhill",
+                        videos: [
+                        { title: "大關嶺三養牧場夏季 VLOG", url: "https://www.youtube.com/watch?v=36jpFVf7qr0" },
+                        { title: "孩子們最愛的餵羊體驗", url: "https://www.youtube.com/results?search_query=samyang+ranch+sheep+feeding" },
+                        { title: "機智醫生生活拍攝地：大關嶺", url: "https://www.youtube.com/results?search_query=hospital+playlist+filming+location+gangwon" },
+                        { title: "三養牧場必吃：有機牛奶冰淇淋", url: "https://www.youtube.com/results?search_query=samyang+ranch+ice+cream" }
+                        ]
+                    },
+                    {
+                        id: "d2-a2",
+                        type: "meal",
+                        name: "午餐：黃太魚湯 (Hwangtae-guk)",
+                        desc: "平昌名產，清甜不辣，適合小朋友口味。",
+                        query: "평창 황태회관",
+                        googleQuery: "Hwangtae Hoegwan",
+                        videos: [
+                        { title: "平昌必吃美食：黃太魚湯", url: "https://www.youtube.com/results?search_query=hwangtae+soup+korea" },
+                        { title: "韓國傳統醒酒湯介紹", url: "https://www.youtube.com/results?search_query=korean+dried+pollack+soup" },
+                        { title: "黃太會館 (Hwangtae Hoegwan) 食記", url: "https://www.youtube.com/results?search_query=hwangtae+hoegwan+review" },
+                        { title: "平昌美食：烤黃太魚", url: "https://www.youtube.com/results?search_query=grilled+hwangtae" }
+                        ]
+                    },
+                    {
+                        id: "d2-a3",
+                        type: "attraction",
+                        name: "月精寺杉木林道",
+                        time: "14:30",
+                        desc: "千年古剎外的杉木林道，夏季溫度極佳，路面平坦好走。",
+                        query: "월정사 전나무숲길",
+                        googleQuery: "Woljeongsa Fir Forest",
+                        videos: [
+                        { title: "月精寺千年杉木林步道散策", url: "https://www.youtube.com/results?search_query=woljeongsa+fir+forest+trail" },
+                        { title: "鬼怪拍攝地：月精寺雪景與夏景", url: "https://www.youtube.com/results?search_query=woljeongsa+temple+vlog" },
+                        { title: "五臺山國立公園溪谷", url: "https://www.youtube.com/results?search_query=odaesan+national+park+valley" },
+                        { title: "韓國寺廟寄宿 Temple Stay 體驗", url: "https://www.youtube.com/results?search_query=korea+temple+stay+woljeongsa" }
+                        ]
+                    },
+                    {
+                        id: "d2-a4",
+                        type: "meal",
+                        name: "晚餐：平昌山菜定食 (Sanchae-jeongsik)",
+                        desc: "體驗江原道在地採集的健康山菜與豐富小菜。",
+                        query: "오대산 산채비빔밥",
+                        googleQuery: "Odaesan Sanchae Bibimbap",
+                        videos: [
+                        { title: "超豐盛！20道小菜的山菜定食", url: "https://www.youtube.com/results?search_query=sanchae+bibimbap+mukbang" },
+                        { title: "韓國健康飲食文化", url: "https://www.youtube.com/results?search_query=korean+mountain+vegetable+feast" },
+                        { title: "五臺山山菜拌飯一條街", url: "https://www.youtube.com/results?search_query=odaesan+sanchae+village" },
+                        { title: "江原道鄉土料理介紹", url: "https://www.youtube.com/results?search_query=gangwondo+local+food" }
+                        ]
+                    }
+                    ],
+                    hotel: {
+                    id: "d2-h1",
+                    name: "平昌 Alpensia 度假村 (續住)",
+                    desc: "連住兩晚省去收行李時間，飯店區內有完善步道。",
+                    query: "알펜시아리조트",
+                    googleQuery: "Alpensia Resort Pyeongchang",
+                    videos: [
+                        { title: "Alpensia 度假村滑車體驗 (Luge)", url: "https://www.youtube.com/results?search_query=alpensia+resort+luge" },
+                        { title: "Ocean 700 水上樂園設施介紹", url: "https://www.youtube.com/results?search_query=alpensia+ocean+700" },
+                        { title: "Alpensia 阿爾卑斯雲霄飛車", url: "https://www.youtube.com/results?search_query=alpensia+alpine+coaster" },
+                        { title: "平昌夜景與觀星", url: "https://www.youtube.com/results?search_query=pyeongchang+night+view" }
+                    ]
+                    }
+                },
+                {
+                    day: 3,
+                    date: "第三天",
+                    theme: "江陵：絕美數位藝術與海濱咖啡",
+                    themeColor: "text-blue-600",
+                    transport: "平昌 → 江陵 (50m) → 市區短程移動 (各點約 10-15m)",
+                    activities: [
+                    {
+                        id: "d3-a1",
+                        type: "attraction",
+                        name: "ARTE MUSEUM 江陵",
+                        time: "10:30",
+                        desc: "韓國規模最大的沉浸式媒體藝術館，視覺震撼且冷氣舒適。",
+                        query: "아르떼뮤지엄 강릉",
+                        googleQuery: "Arte Museum Gangneung",
+                        videos: [
+                        { title: "ARTE MUSEUM 江陵館震撼導覽", url: "https://www.youtube.com/results?search_query=arte+museum+gangneung+tour" },
+                        { title: "網美必拍！光影藝術展", url: "https://www.youtube.com/results?search_query=arte+museum+korea+vlog" },
+                        { title: "江陵 ARTE MUSEUM 拍照攻略", url: "https://www.youtube.com/results?search_query=arte+museum+photo+spots" },
+                        { title: "沈浸式海浪與花園展區", url: "https://www.youtube.com/results?search_query=arte+museum+wave+garden" }
+                        ]
+                    },
+                    {
+                        id: "d3-a2",
+                        type: "meal",
+                        name: "午餐：江陵草堂嫩豆腐 (Chodang Tofu)",
+                        desc: "用海水製成的特色嫩豆腐，清淡鮮甜。",
+                        query: "강릉 초당순두부마을",
+                        googleQuery: "Gangneung Chodang Tofu Village",
+                        videos: [
+                        { title: "江陵草堂嫩豆腐村美食巡禮", url: "https://www.youtube.com/results?search_query=gangneung+soft+tofu+village" },
+                        { title: "超人氣嫩豆腐冰淇淋", url: "https://www.youtube.com/results?search_query=tofu+gelato+gangneung" },
+                        { title: "江陵必吃：海鮮嫩豆腐鍋", url: "https://www.youtube.com/results?search_query=spicy+soft+tofu+stew+gangneung" },
+                        { title: "草堂嫩豆腐製作過程", url: "https://www.youtube.com/results?search_query=making+chodang+tofu" }
+                        ]
+                    },
+                    {
+                        id: "d3-a3",
+                        type: "attraction",
+                        name: "安木海邊咖啡街",
+                        time: "15:00",
+                        desc: "一整排海景咖啡廳，Allen 和 Pierce 可以踏浪戲水。",
+                        query: "강릉카페거리",
+                        googleQuery: "Gangneung Coffee Street",
+                        videos: [
+                        { title: "江陵安木海邊咖啡街 VLOG", url: "https://www.youtube.com/watch?v=qI-N7KjFXiM" },
+                        { title: "韓國最美海景咖啡廳推薦", url: "https://www.youtube.com/watch?v=VwCuvVe22-s" },
+                        { title: "江陵海邊散步與拍照", url: "https://www.youtube.com/results?search_query=gangneung+beach+walk" },
+                        { title: "安木海邊咖啡廳甜點特輯", url: "https://www.youtube.com/results?search_query=anmok+beach+cafe+dessert" }
+                        ]
+                    },
+                    {
+                        id: "d3-a4",
+                        type: "meal",
+                        name: "晚餐：江陵中央市場 / 烤魚定食",
+                        desc: "品嚐在地炸雞丁 (Man-seok) 與新鮮烤魚。",
+                        query: "강릉중앙시장",
+                        googleQuery: "Gangneung Central Market",
+                        videos: [
+                        { title: "江陵中央市場必吃美食 Top 10", url: "https://www.youtube.com/results?search_query=gangneung+central+market+food" },
+                        { title: "排隊名店：江陵炸雞丁", url: "https://www.youtube.com/results?search_query=manseok+dakgangjeong+review" },
+                        { title: "江陵市場糖餅與冰淇淋", url: "https://www.youtube.com/results?search_query=gangneung+market+hotteok" },
+                        { title: "江陵烤魚胡同美食", url: "https://www.youtube.com/results?search_query=gangneung+grilled+fish+alley" }
+                        ]
+                    }
+                    ],
+                    hotel: {
+                    id: "d3-h1",
+                    name: "江陵 Skybay Hotel Gyeongpo",
+                    desc: "外型神似新加坡金沙飯店，無邊際泳池可俯瞰東海。",
+                    query: "스카이베이호텔경포",
+                    googleQuery: "Skybay Hotel Gyeongpo",
+                    videos: [
+                        { title: "江陵 Skybay 飯店無邊際泳池", url: "https://www.youtube.com/results?search_query=skybay+hotel+gangneung+infinity+pool" },
+                        { title: "鏡浦湖與海景房開箱", url: "https://www.youtube.com/results?search_query=skybay+hotel+room+tour" },
+                        { title: "Skybay Hotel 自助早餐評價", url: "https://www.youtube.com/results?search_query=skybay+hotel+breakfast" },
+                        { title: "鏡浦臺海邊日出美景", url: "https://www.youtube.com/results?search_query=gyeongpo+beach+sunrise" }
+                    ]
+                    }
+                },
+                {
+                    day: 4,
+                    date: "第四天",
+                    theme: "雪嶽山壯麗景觀與海鮮盛宴",
+                    themeColor: "text-cyan-600",
+                    transport: "江陵 → 雪嶽山 (1h) → 束草市區 (30m)",
+                    activities: [
+                    {
+                        id: "d4-a1",
+                        type: "attraction",
+                        name: "雪嶽山國家公園 (權金城纜車)",
+                        time: "09:00",
+                        desc: "搭乘纜車直達山頂，輕鬆觀賞奇岩怪石，免去登山體力消耗。",
+                        query: "설악케이블카",
+                        googleQuery: "Seoraksan Cable Car",
+                        videos: [
+                        { title: "雪嶽山纜車與權金城絕景", url: "https://www.youtube.com/watch?v=XyYRhOY9E2I" },
+                        { title: "韓國最美國家公園：雪嶽山", url: "https://www.youtube.com/watch?v=9Mvc2NDI3is" },
+                        { title: "雪嶽山新興寺大佛", url: "https://www.youtube.com/results?search_query=sinheungsa+temple+seoraksan" },
+                        { title: "雪嶽山秋季楓紅與夏季綠意", url: "https://www.youtube.com/results?search_query=seoraksan+national+park+seasons" }
+                        ]
+                    },
+                    {
+                        id: "d4-a2",
+                        type: "meal",
+                        name: "午餐：束草特色冷麵 / 蕎麥麵",
+                        desc: "清涼消暑的冷麵，是夏天在雪嶽山下的首選。",
+                        query: "속초 함흥냉면",
+                        googleQuery: "Sokcho Hamheung Naengmyeon",
+                        videos: [
+                        { title: "束草鹹興冷麵美食介紹", url: "https://www.youtube.com/results?search_query=sokcho+cold+noodles" },
+                        { title: "明太魚冷麵吃播", url: "https://www.youtube.com/results?search_query=korean+cold+noodles+mukbang" },
+                        { title: "束草阿爸村與人力渡船", url: "https://www.youtube.com/results?search_query=abai+village+sokcho" },
+                        { title: "束草名物：魷魚米腸", url: "https://www.youtube.com/results?search_query=ojingeo+sundae+sokcho" }
+                        ]
+                    },
+                    {
+                        id: "d4-a3",
+                        type: "attraction",
+                        name: "束草觀光水產市場",
+                        time: "15:30",
+                        desc: "著名的紅雪蟹產區，可以挑選海鮮直接加工。",
+                        query: "속초관광수산시장",
+                        googleQuery: "Sokcho Tourist Fishery Market",
+                        videos: [
+                        { title: "束草水產市場一日遊", url: "https://www.youtube.com/watch?v=yv8eaL3TSy8" },
+                        { title: "束草市場必買：紅雪蟹與炸蝦", url: "https://www.youtube.com/results?search_query=sokcho+market+street+food" },
+                        { title: "束草市場人氣王：米酒麵包", url: "https://www.youtube.com/results?search_query=sokcho+market+bread" },
+                        { title: "現切生魚片體驗", url: "https://www.youtube.com/results?search_query=sokcho+market+sashimi" }
+                        ]
+                    },
+                    {
+                        id: "d4-a4",
+                        type: "meal",
+                        name: "晚餐：束草大螃蟹料理",
+                        desc: "品嚐束草最具代表性的海鮮料理，慶祝旅程最後一晚。",
+                        query: "속초 대게 맛집",
+                        googleQuery: "Sokcho Red Snow Crab",
+                        videos: [
+                        { title: "束草滿滿蟹膏的大螃蟹饗宴", url: "https://www.youtube.com/results?search_query=sokcho+crab+restaurant" },
+                        { title: "韓國吃螃蟹初體驗", url: "https://www.youtube.com/results?search_query=korean+king+crab+mukbang" },
+                        { title: "束草海景餐廳推薦", url: "https://www.youtube.com/results?search_query=sokcho+ocean+view+restaurant" },
+                        { title: "螃蟹炒飯與拉麵結尾", url: "https://www.youtube.com/results?search_query=crab+fried+rice+mukbang" }
+                        ]
+                    }
+                    ],
+                    hotel: {
+                    id: "d4-h1",
+                    name: "束草樂天度假村 (Lotte Resort Sokcho)",
+                    desc: "五星級家庭式度假村，房間大且附設完善水上樂園。",
+                    query: "롯데리조트속초",
+                    googleQuery: "Lotte Resort Sokcho",
+                    videos: [
+                        { title: "束草樂天度假村開箱", url: "https://www.youtube.com/results?search_query=lotte+resort+sokcho+review" },
+                        { title: "樂天水上樂園玩樂攻略", url: "https://www.youtube.com/results?search_query=lotte+resort+sokcho+water+park" },
+                        { title: "束草樂天度假村海景房 Tour", url: "https://www.youtube.com/results?search_query=lotte+resort+sokcho+room+tour" },
+                        { title: "度假村專屬海邊散步路", url: "https://www.youtube.com/results?search_query=sokcho+lotte+resort+trail" }
+                    ]
+                    }
+                },
+                {
+                    day: 5,
+                    date: "第五天",
+                    theme: "藝術森林與賦歸",
+                    themeColor: "text-indigo-600",
+                    transport: "束草 → 原州 (2h) → 仁川機場 (2.5h)",
+                    activities: [
+                    {
+                        id: "d5-a1",
+                        type: "attraction",
+                        name: "原州 Museum SAN",
+                        time: "10:30",
+                        desc: "安藤忠雄設計，結合建築、藝術與自然，環境幽靜涼爽。",
+                        query: "뮤지엄산",
+                        googleQuery: "Museum SAN",
+                        videos: [
+                        { title: "RM 也愛的 Museum SAN 參觀 VLOG", url: "https://www.youtube.com/watch?v=XjpC8GxXBw0" },
+                        { title: "安藤忠雄建築美學之旅", url: "https://www.youtube.com/watch?v=FTXoIHYtZc8" },
+                        { title: "Museum SAN 水之庭園與冥想館", url: "https://www.youtube.com/results?search_query=museum+san+water+garden" },
+                        { title: "詹姆斯·特瑞爾 (James Turrell) 光影館", url: "https://www.youtube.com/results?search_query=museum+san+james+turrell" }
+                        ]
+                    },
+                    {
+                        id: "d5-a2",
+                        type: "meal",
+                        name: "午餐：原州在地特色韓式定食",
+                        desc: "最後一頓韓式風味，為旅程畫下句點。",
+                        query: "원주 한정식",
+                        googleQuery: "Wonju Hanjeongsik",
+                        videos: [
+                        { title: "原州韓式定食介紹", url: "https://www.youtube.com/results?search_query=wonju+korean+table+d'hote" },
+                        { title: "原州美食：桑葉飯定食", url: "https://www.youtube.com/results?search_query=wonju+mulberry+leaf+rice" },
+                        { title: "江原道傳統家常菜", url: "https://www.youtube.com/results?search_query=gangwon+traditional+food" },
+                        { title: "原州中央市場小吃", url: "https://www.youtube.com/results?search_query=wonju+central+market+food" }
+                        ]
+                    },
+                    {
+                        id: "d5-a3",
+                        type: "attraction",
+                        name: "返回仁川機場還車",
+                        time: "17:00",
+                        desc: "預留 2.5 小時辦理還車、退稅與登機手續。",
+                        query: "인천국제공항",
+                        googleQuery: "Incheon International Airport",
+                        videos: [
+                        { title: "仁川機場退稅全攻略", url: "https://www.youtube.com/results?search_query=incheon+airport+tax+refund+guide" },
+                        { title: "韓國租車還車注意事項", url: "https://www.youtube.com/results?search_query=return+rental+car+korea" },
+                        { title: "仁川機場自助報到與行李託運", url: "https://www.youtube.com/results?search_query=incheon+airport+self+check+in" },
+                        { title: "仁川機場 T2 兒童遊戲區", url: "https://www.youtube.com/results?search_query=incheon+airport+kids+zone" }
+                        ]
+                    },
+                    {
+                        id: "d5-a4",
+                        type: "flight",
+                        name: "搭乘長榮 BR159 返台",
+                        time: "19:45",
+                        desc: "帶著滿滿的回憶起飛，預計 21:40 抵達台北。",
+                        query: "인천국제공항 제2여객터미널",
+                        googleQuery: "Incheon International Airport Terminal 2",
+                        videos: [
+                        { title: "仁川機場 T2 免稅店購物指南", url: "https://www.youtube.com/results?search_query=incheon+airport+duty+free+shopping" },
+                        { title: "長榮航空飛機餐評價", url: "https://www.youtube.com/results?search_query=eva+air+economy+meal+review" },
+                        { title: "仁川機場最後衝刺伴手禮", url: "https://www.youtube.com/results?search_query=incheon+airport+souvenirs" },
+                        { title: "台北到首爾飛行 VLOG", url: "https://www.youtube.com/results?search_query=taipei+to+seoul+vlog" }
+                        ]
+                    }
+                    ],
+                    hotel: null
+                }
+                ]
+            };
+
+            const getTypeIcon = (type) => {
+                switch (type) {
+                case 'flight': return <Plane size={20} className="text-blue-500" />;
+                case 'meal': return <Utensils size={20} className="text-orange-500" />;
+                case 'attraction': return <Camera size={20} className="text-green-500" />;
+                default: return <MapPin size={20} className="text-gray-500" />;
+                }
+            };
+
+            const getThemeIcon = (date) => {
+                if (date.includes("第一天")) return <Sun size={24} className="text-orange-400" />;
+                if (date.includes("第二天")) return <Mountain size={24} className="text-emerald-500" />;
+                if (date.includes("第三天")) return <Wind size={24} className="text-blue-400" />;
+                if (date.includes("第四天")) return <Utensils size={24} className="text-cyan-500" />;
+                return <Coffee size={24} className="text-indigo-400" />;
+            };
+
+            return (
+                <div className="max-w-2xl mx-auto bg-slate-50 min-h-screen pb-12 font-sans text-slate-800">
+                {/* Header */}
+                <header className="bg-white p-6 shadow-sm sticky top-0 z-10">
+                    <div className="flex items-start justify-between">
+                    <div>
+                        <h1 className="text-2xl font-bold text-slate-900">{travelData.overview.title}</h1>
+                        <p className="text-sm text-slate-500 mt-1">{travelData.overview.subtitle}</p>
+                    </div>
+                    </div>
+                    
+                    <div className="flex gap-2 mt-4 overflow-x-auto pb-2 no-scrollbar">
+                    <span className="px-3 py-1 bg-blue-50 text-blue-700 text-xs rounded-full font-medium whitespace-nowrap">
+                        {travelData.overview.vibe}
+                    </span>
+                    <span className="px-3 py-1 bg-orange-50 text-orange-700 text-xs rounded-full font-medium whitespace-nowrap">
+                        {travelData.overview.temp}
+                    </span>
+                    <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium whitespace-nowrap">
+                        {travelData.overview.flight.code}
+                    </span>
+                    </div>
+                </header>
+
+                {/* Itinerary List */}
+                <div className="p-4 space-y-4">
+                    {travelData.days.map((day) => (
+                    <div key={day.day} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                        
+                        {/* Day Header */}
+                        <div 
+                        onClick={() => toggleDay(day.day)}
+                        className="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors"
+                        >
+                        <div className="flex items-center gap-4">
+                            <div className={`w-12 h-12 rounded-full flex items-center justify-center bg-slate-100 ${day.themeColor ? day.themeColor.replace('text-', 'bg-').replace('600', '100') : 'bg-slate-100'}`}>
+                            {getThemeIcon(day.date)}
+                            </div>
+                            <div>
+                            <h2 className="text-lg font-bold text-slate-800">{day.date}</h2>
+                            <p className={`text-sm font-medium ${day.themeColor || 'text-slate-600'}`}>
+                                {day.theme}
+                            </p>
+                            </div>
                         </div>
-                        
-                        <p className="text-sm text-slate-600 mb-2 leading-relaxed">
-                          {activity.desc}
-                        </p>
+                        {expandedDay === day.day ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
+                        </div>
 
-                        {/* Collapsible Details: Video Links */}
-                        {expandedItem === activity.id && (
-                          <div className="mt-3 space-y-3 animate-in slide-in-from-top-2 duration-200">
-                             {/* Video Links */}
-                             {activity.videos && (
-                              <div className="bg-slate-50 rounded-lg p-3">
-                                <h4 className="text-xs font-semibold text-slate-500 mb-2 flex items-center gap-1">
-                                  <Youtube size={12} /> 相關影片推薦
-                                </h4>
-                                <ul className="space-y-2">
-                                  {activity.videos.map((video, idx) => (
-                                    <li key={idx}>
-                                      <a 
-                                        href={video.url} 
-                                        target="_blank" 
-                                        rel="noopener noreferrer"
-                                        className="text-xs text-blue-600 hover:underline flex items-start gap-1.5"
-                                      >
-                                        <ExternalLink size={10} className="mt-0.5 flex-shrink-0" />
-                                        <span className="line-clamp-1">{video.title}</span>
-                                      </a>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-
-                            {/* Google Search Link */}
-                            <div className="flex gap-2">
-                                <a 
-                                  href={`https://www.google.com/search?q=${encodeURIComponent(activity.query)}`}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="flex-1 bg-white border border-slate-200 text-slate-600 text-xs py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
-                                >
-                                  <span>韓文搜尋</span>
-                                </a>
-                                <a 
-                                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activity.googleQuery)}`}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="flex-1 bg-blue-50 text-blue-700 text-xs py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-blue-100 transition-colors font-medium"
-                                >
-                                  <span>Google Maps</span>
-                                </a>
+                        {/* Day Details */}
+                        {expandedDay === day.day && (
+                        <div className="px-4 pb-6 pt-2">
+                            
+                            {/* Transport Info */}
+                            <div className="flex items-center gap-2 text-xs text-slate-500 mb-6 bg-slate-50 p-2 rounded-lg">
+                            <Car size={14} />
+                            <span>{day.transport}</span>
                             </div>
-                          </div>
-                        )}
-                        
-                        {!expandedItem && (
-                          <div className="flex gap-2 mt-2">
-                             <button className="text-xs text-slate-400 flex items-center gap-1 hover:text-blue-500">
-                                <ChevronDown size={12} /> 展開影片與地圖
-                             </button>
-                          </div>
-                        )}
 
-                      </div>
-                    </div>
-                  ))}
-
-                  {/* Hotel Section */}
-                  {day.hotel && (
-                    <div className="relative pl-6 pt-2">
-                       <div className="absolute -left-[29px] top-3 w-4 h-4 rounded-full border-2 border-white bg-indigo-200 z-10"></div>
-                       <div 
-                        className="bg-indigo-50 rounded-lg p-4 cursor-pointer hover:bg-indigo-100 transition-colors"
-                        onClick={() => toggleItem(day.hotel.id)}
-                       >
-                          <div className="flex items-start gap-3">
-                            <Hotel className="text-indigo-600 mt-1" size={20} />
-                            <div className="w-full">
-                              <h3 className="font-bold text-indigo-900 text-sm mb-1">
-                                住宿：{day.hotel.name}
-                              </h3>
-                              <p className="text-xs text-indigo-700 mb-2">
-                                {day.hotel.desc}
-                              </p>
-
-                              {expandedItem === day.hotel.id && (
-                                <div className="mt-3 space-y-3 bg-white/50 p-2 rounded-lg">
-                                  {/* Hotel Videos */}
-                                  {day.hotel.videos && (
-                                    <div className="mb-2">
-                                      <h4 className="text-xs font-semibold text-indigo-400 mb-1 flex items-center gap-1">
-                                        <Youtube size={12} /> 飯店開箱影片
-                                      </h4>
-                                      <ul className="space-y-1">
-                                        {day.hotel.videos.map((video, idx) => (
-                                          <li key={idx}>
-                                            <a 
-                                              href={video.url} 
-                                              target="_blank" 
-                                              rel="noopener noreferrer"
-                                              className="text-xs text-indigo-600 hover:underline flex items-start gap-1.5"
-                                            >
-                                              <ExternalLink size={10} className="mt-0.5 flex-shrink-0" />
-                                              <span className="line-clamp-1">{video.title}</span>
-                                            </a>
-                                          </li>
-                                        ))}
-                                      </ul>
+                            {/* Timeline */}
+                            <div className="space-y-6 relative pl-4 border-l-2 border-slate-100 ml-2">
+                            {day.activities.map((activity) => (
+                                <div key={activity.id} className="relative pl-6">
+                                {/* Timeline Dot */}
+                                <div className="absolute -left-[29px] top-1 w-4 h-4 rounded-full border-2 border-white bg-slate-200 z-10"></div>
+                                
+                                <div className="cursor-pointer group" onClick={() => toggleItem(activity.id)}>
+                                    <div className="flex items-start justify-between mb-1">
+                                    <div className="flex items-center gap-2">
+                                        {getTypeIcon(activity.type)}
+                                        <h3 className="font-bold text-slate-800 text-base group-hover:text-blue-600 transition-colors">
+                                        {activity.name}
+                                        </h3>
                                     </div>
-                                  )}
+                                    {activity.time && (
+                                        <span className="text-xs font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                                        {activity.time}
+                                        </span>
+                                    )}
+                                    </div>
+                                    
+                                    <p className="text-sm text-slate-600 mb-2 leading-relaxed">
+                                    {activity.desc}
+                                    </p>
 
-                                  <div className="flex gap-2">
-                                    <a 
-                                      href={`https://www.google.com/search?q=${encodeURIComponent(day.hotel.query)}`}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      className="flex-1 bg-white text-indigo-600 text-xs py-1.5 rounded border border-indigo-100 flex items-center justify-center gap-1 hover:bg-indigo-50"
-                                    >
-                                      韓文搜尋
-                                    </a>
-                                    <a 
-                                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.hotel.googleQuery)}`}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      className="flex-1 bg-indigo-600 text-white text-xs py-1.5 rounded flex items-center justify-center gap-1 hover:bg-indigo-700"
-                                    >
-                                      Google Maps
-                                    </a>
-                                  </div>
-                                </div>
-                              )}
+                                    {/* Collapsible Details: Video Links */}
+                                    {expandedItem === activity.id && (
+                                    <div className="mt-3 space-y-3 animate-in slide-in-from-top-2 duration-200">
+                                        {/* Video Links */}
+                                        {activity.videos && (
+                                        <div className="bg-slate-50 rounded-lg p-3">
+                                            <h4 className="text-xs font-semibold text-slate-500 mb-2 flex items-center gap-1">
+                                            <Youtube size={12} /> 相關影片推薦
+                                            </h4>
+                                            <ul className="space-y-2">
+                                            {activity.videos.map((video, idx) => (
+                                                <li key={idx}>
+                                                <a 
+                                                    href={video.url} 
+                                                    target="_blank" 
+                                                    rel="noopener noreferrer"
+                                                    className="text-xs text-blue-600 hover:underline flex items-start gap-1.5"
+                                                >
+                                                    <ExternalLink size={10} className="mt-0.5 flex-shrink-0" />
+                                                    <span className="line-clamp-1">{video.title}</span>
+                                                </a>
+                                                </li>
+                                            ))}
+                                            </ul>
+                                        </div>
+                                        )}
 
-                              {!expandedItem && (
-                                <div className="text-xs text-indigo-400 flex items-center gap-1 mt-1">
-                                  <ChevronDown size={10} /> 查看詳細
+                                        {/* Google Search Link */}
+                                        <div className="flex gap-2">
+                                            <a 
+                                            href={`https://www.google.com/search?q=${encodeURIComponent(activity.query)}`}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="flex-1 bg-white border border-slate-200 text-slate-600 text-xs py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
+                                            >
+                                            <span>韓文搜尋</span>
+                                            </a>
+                                            <a 
+                                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activity.googleQuery)}`}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="flex-1 bg-blue-50 text-blue-700 text-xs py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-blue-100 transition-colors font-medium"
+                                            >
+                                            <span>Google Maps</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    )}
+                                    
+                                    {!expandedItem && (
+                                    <div className="flex gap-2 mt-2">
+                                        <button className="text-xs text-slate-400 flex items-center gap-1 hover:text-blue-500">
+                                            <ChevronDown size={12} /> 展開影片與地圖
+                                        </button>
+                                    </div>
+                                    )}
+
                                 </div>
-                              )}
+                                </div>
+                            ))}
+
+                            {/* Hotel Section */}
+                            {day.hotel && (
+                                <div className="relative pl-6 pt-2">
+                                <div className="absolute -left-[29px] top-3 w-4 h-4 rounded-full border-2 border-white bg-indigo-200 z-10"></div>
+                                <div 
+                                    className="bg-indigo-50 rounded-lg p-4 cursor-pointer hover:bg-indigo-100 transition-colors"
+                                    onClick={() => toggleItem(day.hotel.id)}
+                                >
+                                    <div className="flex items-start gap-3">
+                                        <Hotel className="text-indigo-600 mt-1" size={20} />
+                                        <div className="w-full">
+                                        <h3 className="font-bold text-indigo-900 text-sm mb-1">
+                                            住宿：{day.hotel.name}
+                                        </h3>
+                                        <p className="text-xs text-indigo-700 mb-2">
+                                            {day.hotel.desc}
+                                        </p>
+
+                                        {expandedItem === day.hotel.id && (
+                                            <div className="mt-3 space-y-3 bg-white/50 p-2 rounded-lg">
+                                            {/* Hotel Videos */}
+                                            {day.hotel.videos && (
+                                                <div className="mb-2">
+                                                <h4 className="text-xs font-semibold text-indigo-400 mb-1 flex items-center gap-1">
+                                                    <Youtube size={12} /> 飯店開箱影片
+                                                </h4>
+                                                <ul className="space-y-1">
+                                                    {day.hotel.videos.map((video, idx) => (
+                                                    <li key={idx}>
+                                                        <a 
+                                                        href={video.url} 
+                                                        target="_blank" 
+                                                        rel="noopener noreferrer"
+                                                        className="text-xs text-indigo-600 hover:underline flex items-start gap-1.5"
+                                                        >
+                                                        <ExternalLink size={10} className="mt-0.5 flex-shrink-0" />
+                                                        <span className="line-clamp-1">{video.title}</span>
+                                                        </a>
+                                                    </li>
+                                                    ))}
+                                                </ul>
+                                                </div>
+                                            )}
+
+                                            <div className="flex gap-2">
+                                                <a 
+                                                href={`https://www.google.com/search?q=${encodeURIComponent(day.hotel.query)}`}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="flex-1 bg-white text-indigo-600 text-xs py-1.5 rounded border border-indigo-100 flex items-center justify-center gap-1 hover:bg-indigo-50"
+                                                >
+                                                韓文搜尋
+                                                </a>
+                                                <a 
+                                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.hotel.googleQuery)}`}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="flex-1 bg-indigo-600 text-white text-xs py-1.5 rounded flex items-center justify-center gap-1 hover:bg-indigo-700"
+                                                >
+                                                Google Maps
+                                                </a>
+                                            </div>
+                                            </div>
+                                        )}
+
+                                        {!expandedItem && (
+                                            <div className="text-xs text-indigo-400 flex items-center gap-1 mt-1">
+                                            <ChevronDown size={10} /> 查看詳細
+                                            </div>
+                                        )}
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            )}
                             </div>
-                          </div>
-                       </div>
+                        </div>
+                        )}
                     </div>
-                  )}
+                    ))}
+                    
+                    <div className="text-center text-slate-400 text-xs py-8">
+                    Made for James's Family Trip 🌲
+                    </div>
                 </div>
-              </div>
-            )}
-          </div>
-        ))}
-        
-        <div className="text-center text-slate-400 text-xs py-8">
-           Made for James's Family Trip 🌲
-        </div>
-      </div>
-    </div>
-  );
-}
+                </div>
+            );
+        }
 
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
 
